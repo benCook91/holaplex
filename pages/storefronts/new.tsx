@@ -20,6 +20,7 @@ import HandWaving from '@/components/elements/HandWaving'
 import WizardFormStep from '@/components/elements/WizardFormStep'
 import {isDarkColor} from '@/utils/index'
 import { stylesheet, base64EncodeFile } from '@/modules/theme'
+import { Wallet } from '@/modules/wallet/types'
 import walletSDK from '@/modules/wallet/client'
 import { initArweave, lookupTransactionsBySubdomain } from '@/modules/arweave'
 
@@ -139,24 +140,25 @@ export default function New() {
 
   useEffect(() => {
     if (process.browser) {
-      if (window.solana.isConnected) {
-        walletSDK.find(window.solana.publicKey.toString())
-          .then(wallet => {
-            if (wallet && wallet.approved) {
-              return window.arweaveWallet.getActivePublicKey()
-            }
-          })
-          .then(() => {
-            setLoading(false)
-          })
-          .catch(() => {
-            router.push("/")
-          })
-      } else {
+      window.solana.connect({ onlyIfTrusted: true })
+      .then(() => walletSDK.find(window.solana.publicKey.toString()))
+      .then((wallet: Wallet) => {
+        if (wallet && wallet.approved) {
+          return window.arweaveWallet.getActivePublicKey()
+        } else {
+          toast(() => <>Holaplex is in a closed beta and your wallet has not yet been approved. Email the team at <a href="mailto:hola@holaplex.com">hola@holaplex.com</a> to join the beta.</>)
+          
+          throw new Error("Wallet not approved")
+        }
+      })
+      .then(() => {
+        setLoading(false)
+      })
+      .catch(() => {
         router.push("/")
-      }
+      });
     }
-  })
+  }, [])
 
   const initialValues = {
     theme: {
