@@ -89,6 +89,18 @@ export type Creator = {
   __typename?: 'Creator';
   address: Scalars['String'];
   attributeGroups: Array<AttributeGroup>;
+  counts: CreatorCounts;
+  stats: Array<MintStats>;
+};
+
+
+export type CreatorStatsArgs = {
+  auctionHouses: Array<Scalars['PublicKey']>;
+};
+
+export type CreatorCounts = {
+  __typename?: 'CreatorCounts';
+  creations: Scalars['Int'];
 };
 
 export type Denylist = {
@@ -103,6 +115,7 @@ export type Listing = {
   bids: Array<Bid>;
   cacheAddress: Scalars['String'];
   ended: Scalars['Boolean'];
+  endsAt?: Maybe<Scalars['DateTimeUtc']>;
   extAddress: Scalars['String'];
   nfts: Array<Nft>;
   storeAddress: Scalars['String'];
@@ -149,6 +162,7 @@ export type Marketplace = {
 
 export type MintStats = {
   __typename?: 'MintStats';
+  auctionHouse: Scalars['String'];
   average?: Maybe<Scalars['Volume']>;
   floor?: Maybe<Scalars['Volume']>;
   mint: Scalars['String'];
@@ -168,6 +182,7 @@ export type Nft = {
   offers: Array<BidReceipt>;
   owner?: Maybe<NftOwner>;
   primarySaleHappened: Scalars['Boolean'];
+  purchases: Array<PurchaseReceipt>;
   sellerFeeBasisPoints: Scalars['Int'];
 };
 
@@ -203,6 +218,17 @@ export type Profile = {
   handle: Scalars['String'];
   profileImageUrlHighres: Scalars['String'];
   profileImageUrlLowres: Scalars['String'];
+};
+
+/** auction house bid receipt */
+export type PurchaseReceipt = {
+  __typename?: 'PurchaseReceipt';
+  address: Scalars['String'];
+  auctionHouse: Scalars['String'];
+  buyer: Scalars['String'];
+  createdAt: Scalars['DateTimeUtc'];
+  price: Scalars['Lamports'];
+  seller: Scalars['String'];
 };
 
 export type QueryRoot = {
@@ -242,6 +268,7 @@ export type QueryRootNftsArgs = {
   creators?: InputMaybe<Array<Scalars['PublicKey']>>;
   limit: Scalars['Int'];
   listed?: InputMaybe<Array<Scalars['PublicKey']>>;
+  offerers?: InputMaybe<Array<Scalars['PublicKey']>>;
   offset: Scalars['Int'];
   owners?: InputMaybe<Array<Scalars['PublicKey']>>;
 };
