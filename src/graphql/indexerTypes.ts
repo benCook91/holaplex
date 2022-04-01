@@ -89,6 +89,18 @@ export type Creator = {
   __typename?: 'Creator';
   address: Scalars['String'];
   attributeGroups: Array<AttributeGroup>;
+  counts: CreatorCounts;
+  stats: Array<MintStats>;
+};
+
+
+export type CreatorStatsArgs = {
+  auctionHouses: Array<Scalars['PublicKey']>;
+};
+
+export type CreatorCounts = {
+  __typename?: 'CreatorCounts';
+  creations: Scalars['Int'];
 };
 
 export type Denylist = {
@@ -103,6 +115,7 @@ export type Listing = {
   bids: Array<Bid>;
   cacheAddress: Scalars['String'];
   ended: Scalars['Boolean'];
+  endsAt?: Maybe<Scalars['DateTimeUtc']>;
   extAddress: Scalars['String'];
   nfts: Array<Nft>;
   storeAddress: Scalars['String'];
@@ -149,6 +162,7 @@ export type Marketplace = {
 
 export type MintStats = {
   __typename?: 'MintStats';
+  auctionHouse: Scalars['String'];
   average?: Maybe<Scalars['Volume']>;
   floor?: Maybe<Scalars['Volume']>;
   mint: Scalars['String'];
@@ -168,6 +182,7 @@ export type Nft = {
   offers: Array<BidReceipt>;
   owner?: Maybe<NftOwner>;
   primarySaleHappened: Scalars['Boolean'];
+  purchases: Array<PurchaseReceipt>;
   sellerFeeBasisPoints: Scalars['Int'];
 };
 
@@ -203,6 +218,17 @@ export type Profile = {
   handle: Scalars['String'];
   profileImageUrlHighres: Scalars['String'];
   profileImageUrlLowres: Scalars['String'];
+};
+
+/** auction house bid receipt */
+export type PurchaseReceipt = {
+  __typename?: 'PurchaseReceipt';
+  address: Scalars['String'];
+  auctionHouse: Scalars['String'];
+  buyer: Scalars['String'];
+  createdAt: Scalars['DateTimeUtc'];
+  price: Scalars['Lamports'];
+  seller: Scalars['String'];
 };
 
 export type QueryRoot = {
@@ -242,6 +268,7 @@ export type QueryRootNftsArgs = {
   creators?: InputMaybe<Array<Scalars['PublicKey']>>;
   limit: Scalars['Int'];
   listed?: InputMaybe<Array<Scalars['PublicKey']>>;
+  offerers?: InputMaybe<Array<Scalars['PublicKey']>>;
   offset: Scalars['Int'];
   owners?: InputMaybe<Array<Scalars['PublicKey']>>;
 };
@@ -315,7 +342,7 @@ export type NftPageQueryVariables = Exact<{
 }>;
 
 
-export type NftPageQuery = { __typename?: 'QueryRoot', nft?: { __typename?: 'Nft', address: string, name: string, sellerFeeBasisPoints: number, mintAddress: string, description: string, image: string, primarySaleHappened: boolean, creators: Array<{ __typename?: 'NftCreator', address: string, verified: boolean }> } | null };
+export type NftPageQuery = { __typename?: 'QueryRoot', nft?: { __typename?: 'Nft', address: string, name: string, sellerFeeBasisPoints: number, mintAddress: string, description: string, image: string, primarySaleHappened: boolean, attributes: Array<{ __typename?: 'NftAttribute', metadataAddress: string, value: string, traitType: string }>, creators: Array<{ __typename?: 'NftCreator', address: string, verified: boolean }>, owner?: { __typename?: 'NftOwner', address: string } | null, purchases: Array<{ __typename?: 'PurchaseReceipt', address: string, buyer: string, auctionHouse: string, price: any, createdAt: any }>, listings: Array<{ __typename?: 'ListingReceipt', address: string, tradeState: string, seller: string, metadata: string, auctionHouse: string, price: any, tradeStateBump: number, createdAt: any, canceledAt?: any | null }>, offers: Array<{ __typename?: 'BidReceipt', address: string, tradeState: string, buyer: string, metadata: string, auctionHouse: string, price: any, tradeStateBump: number, tokenAccount?: string | null, createdAt: any, canceledAt?: any | null }> } | null };
 
 
 export const ActivityPageDocument = gql`
@@ -485,9 +512,47 @@ export const NftPageDocument = gql`
     description
     image
     primarySaleHappened
+    attributes {
+      metadataAddress
+      value
+      traitType
+    }
     creators {
       address
       verified
+    }
+    owner {
+      address
+    }
+    purchases {
+      address
+      buyer
+      auctionHouse
+      price
+      createdAt
+    }
+    listings {
+      address
+      tradeState
+      seller
+      metadata
+      auctionHouse
+      price
+      tradeStateBump
+      createdAt
+      canceledAt
+    }
+    offers {
+      address
+      tradeState
+      buyer
+      metadata
+      auctionHouse
+      price
+      tradeStateBump
+      tokenAccount
+      createdAt
+      canceledAt
     }
   }
 }
