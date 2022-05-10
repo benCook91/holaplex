@@ -169,6 +169,8 @@ const FeedPage = ({ address }: { address: string }) => {
           feedEventId: 'agg_' + event.feedEventId,
           __typename: 'AggregateEvent',
           createdAt: event.createdAt,
+          walletAddress: event.walletAddress,
+          profile: event.profile,
           eventsAggregated,
         });
       }
@@ -184,7 +186,7 @@ const FeedPage = ({ address }: { address: string }) => {
   return (
     <>
       <Head>
-        <title>Feed | Holaplex</title>
+        <title>Alpha | Holaplex</title>
         <meta
           property="description"
           key="description"
@@ -198,36 +200,28 @@ const FeedPage = ({ address }: { address: string }) => {
             <LoadingFeedCard />
             <LoadingFeedItem />
             <LoadingFeedCard />
+            <LoadingFeedItem />
+            <LoadingFeedCard />
           </>
         )}
         {feedItems.length === 0 && !loading && <NoFeed />}
         {feedItems.slice(0, fetchMoreIndex).map((fEvent) => (
-          <FeedCard
-            key={fEvent.feedEventId}
-            event={fEvent}
-            refetch={refetch}
-            myFollowingList={myFollowingList}
-          />
+          <FeedCard key={fEvent.feedEventId} event={fEvent} myFollowingList={myFollowingList} />
         ))}
         <InView threshold={0.1} onChange={loadMore}>
           <div></div>
         </InView>
         {feedItems.slice(fetchMoreIndex).map((fEvent) => (
-          <FeedCard
-            key={fEvent.feedEventId}
-            event={fEvent}
-            refetch={refetch}
-            myFollowingList={myFollowingList}
-          />
+          <FeedCard key={fEvent.feedEventId} event={fEvent} myFollowingList={myFollowingList} />
         ))}
+        {hasMore && !loading && feedEvents.length > 0 && (
+          <>
+            <LoadingFeedCard />
+            <LoadingFeedItem />
+            <LoadingFeedCard />
+          </>
+        )}
       </div>
-      {hasMore && !loading && feedEvents.length > 0 && (
-        <div>
-          <div className={`my-6 flex w-full items-center justify-center font-bold`}>
-            <TailSpin height={50} width={50} color={`grey`} ariaLabel={`loading-nfts`} />
-          </div>
-        </div>
-      )}
       {/*       {!hasMore && (
               <EmptyStateCTA header="No more events to load">
                 <Button5
