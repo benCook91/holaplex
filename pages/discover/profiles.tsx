@@ -1,4 +1,4 @@
-import { CardGridWithSearchAndSize } from '@/common/components/elements/CardGrid';
+import { CardGridWithHeader } from '@/common/components/elements/CardGrid';
 import ProfilePreviewCard, {
   ProfilePreviewLoadingCard,
   ProfilePreviewProps,
@@ -122,7 +122,7 @@ export default function DiscoverProfilesTab(): JSX.Element {
   );
 
   return (
-    <CardGridWithSearchAndSize<ProfilePreviewProps>
+    <CardGridWithHeader<ProfilePreviewProps>
       cardContext={{
         noDataFallback: <div className="flex justify-center p-4">No matching profiles</div>,
         cardCreator: (data) => <ProfilePreviewCard {...data} />,
