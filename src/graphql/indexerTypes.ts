@@ -110,11 +110,6 @@ export type BidReceipt = {
   tradeStateBump: Scalars['Int'];
 };
 
-<<<<<<< HEAD
-export type Collection = {
-  __typename?: 'Collection';
-  /** @deprecated use `nft { activities }` */
-=======
 export type CandyMachine = {
   __typename?: 'CandyMachine';
   address: Scalars['PublicKey'];
@@ -152,7 +147,9 @@ export type CandyMachineCollectionPda = {
 export type CandyMachineConfigLine = {
   __typename?: 'CandyMachineConfigLine';
   candyMachineAddress: Scalars['PublicKey'];
+  idx: Scalars['Int'];
   name: Scalars['String'];
+  taken: Scalars['Boolean'];
   uri: Scalars['String'];
 };
 
@@ -215,7 +212,6 @@ export type CollectedCollection = {
 
 export type Collection = {
   __typename?: 'Collection';
->>>>>>> 55f4af26 (refactor: add pagination to profile activity)
   activities: Array<NftActivity>;
   /** @deprecated use `nft { address }` */
   address: Scalars['String'];
@@ -237,11 +233,6 @@ export type Collection = {
   externalUrl?: Maybe<Scalars['String']>;
   /** @deprecated use `nft { files }` */
   files: Array<NftFile>;
-<<<<<<< HEAD
-  floorPrice?: Maybe<Scalars['I64']>;
-  /** @deprecated use `nft { image }` */
-  image: Scalars['String'];
-=======
   /** Lowest price of currently listed NFTs in the collection. */
   floorPrice?: Maybe<Scalars['I64']>;
   /** Count of wallets that currently hold at least one NFT from the collection. */
@@ -250,7 +241,6 @@ export type Collection = {
   image: Scalars['String'];
   /** Count of active listings of NFTs in the collection. */
   listedCount: Scalars['U64'];
->>>>>>> 55f4af26 (refactor: add pagination to profile activity)
   /** @deprecated use `nft { ah_listings_loader }` */
   listings: Array<AhListing>;
   /** @deprecated use `nft { mint_address }` */
@@ -258,10 +248,7 @@ export type Collection = {
   /** @deprecated use `nft { name }` */
   name: Scalars['String'];
   nft: Nft;
-<<<<<<< HEAD
-=======
   /** Count of NFTs in the collection. */
->>>>>>> 55f4af26 (refactor: add pagination to profile activity)
   nftCount?: Maybe<Scalars['I64']>;
   /** @deprecated use `nft { offers }` */
   offers: Array<Offer>;
@@ -279,8 +266,6 @@ export type Collection = {
   tokenAccountAddress: Scalars['String'];
   /** @deprecated use `nft { update_authority_address }` */
   updateAuthorityAddress: Scalars['String'];
-<<<<<<< HEAD
-=======
   /** Total of all sales of all NFTs in the collection over all time, in lamports. */
   volumeTotal: Scalars['U64'];
 };
@@ -289,7 +274,6 @@ export type CollectionActivitiesArgs = {
   eventTypes?: InputMaybe<Array<Scalars['String']>>;
   limit: Scalars['Int'];
   offset: Scalars['Int'];
->>>>>>> 55f4af26 (refactor: add pagination to profile activity)
 };
 
 export type CollectionImageArgs = {
@@ -830,7 +814,9 @@ export type QueryRoot = {
   __typename?: 'QueryRoot';
   activities: Array<NftActivity>;
   auctionHouse?: Maybe<AuctionHouse>;
-  /** Get a candymachine by the candymachine config address */
+  /** Get a candy machine by the candy machine config address */
+  candyMachine?: Maybe<CandyMachine>;
+  /** @deprecated Deprecated alias for candyMachine */
   candymachine?: Maybe<CandyMachine>;
   charts: PriceChart;
   /** Returns collection data along with collection activities */
@@ -899,8 +885,12 @@ export type QueryRootAuctionHouseArgs = {
   address: Scalars['String'];
 };
 
-export type QueryRootCandymachineArgs = {
+export type QueryRootCandyMachineArgs = {
   address: Scalars['String'];
+};
+
+export type QueryRootCandymachineArgs = {
+  addr: Scalars['String'];
 };
 
 export type QueryRootChartsArgs = {
@@ -2097,15 +2087,9 @@ export type DiscoverCollectionsByMarketCapQuery = {
   __typename?: 'QueryRoot';
   collectionsFeaturedByMarketCap: Array<{
     __typename?: 'Collection';
-<<<<<<< HEAD
     floorPrice?: any | null;
     nftCount?: any | null;
     nft: { __typename?: 'Nft'; mintAddress: string; name: string; image: string };
-=======
-    mintAddress: string;
-    name: string;
-    image: string;
->>>>>>> 55f4af26 (refactor: add pagination to profile activity)
   }>;
 };
 
@@ -2121,15 +2105,9 @@ export type DiscoverCollectionsByVolumeQuery = {
   __typename?: 'QueryRoot';
   collectionsFeaturedByVolume: Array<{
     __typename?: 'Collection';
-<<<<<<< HEAD
     floorPrice?: any | null;
     nftCount?: any | null;
     nft: { __typename?: 'Nft'; mintAddress: string; name: string; image: string };
-=======
-    mintAddress: string;
-    name: string;
-    image: string;
->>>>>>> 55f4af26 (refactor: add pagination to profile activity)
   }>;
 };
 
@@ -3889,7 +3867,6 @@ export type HomeQuery = {
   >;
   collectionsFeaturedByVolume: Array<{
     __typename?: 'Collection';
-<<<<<<< HEAD
     floorPrice?: any | null;
     nftCount?: any | null;
     nft: { __typename?: 'Nft'; mintAddress: string; name: string; image: string };
@@ -3899,17 +3876,6 @@ export type HomeQuery = {
     floorPrice?: any | null;
     nftCount?: any | null;
     nft: { __typename?: 'Nft'; mintAddress: string; name: string; image: string };
-=======
-    mintAddress: string;
-    name: string;
-    image: string;
-  }>;
-  collectionsFeaturedByMarketCap: Array<{
-    __typename?: 'Collection';
-    mintAddress: string;
-    name: string;
-    image: string;
->>>>>>> 55f4af26 (refactor: add pagination to profile activity)
   }>;
   followWallets: Array<{
     __typename?: 'Wallet';
